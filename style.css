@@ -1,3 +1,30 @@
+@font-face {
+  font-family: "Sprat";
+  src: url(./assets/sprat.woff2);
+}
+
+@keyframes inhale {
+  0% {
+    font-variation-settings: "wght" 20, "wdth" 120;
+    opacity: 0.5;
+  }
+  100% {
+    font-variation-settings: "wght" 100, "wdth" 120;
+    opacity: 1;
+  }
+}
+
+@keyframes exhale{
+  0% {
+    font-variation-settings: "wght" 100, "wdth" 120;
+    opacity: 1;
+  }
+  100% {
+    font-variation-settings: "wght" 20, "wdth" 120;
+    opacity: 0.05;
+  }
+}
+
 * {
   margin: 0;
   padding: 0;
@@ -9,9 +36,31 @@ html, body {
 }
 
 body {
-  font-family: Helvetica, sans-serif;
+  font-family: Sprat;
   font-size: 16px;
-  line-height: 1.5;
-  background-color: #fff;
-  color: #333;
+  line-height: 1;
+  background-color: #222;
+  color: #fff;
+}
+
+section {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  font-size: 9vmin;
+  text-align: center;
+
+  div {
+    width: 5em;
+
+    &.inhale {
+      animation: inhale 5s infinite alternate;
+    }
+
+    &.exhale {
+      animation: exhale 5s infinite alternate;
+    }
+
+  }
 }
