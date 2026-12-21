@@ -21,7 +21,7 @@
   }
   100% {
     font-variation-settings: "wght" 20, "wdth" 120;
-    opacity: 0.05;
+    opacity: 0.4;
   }
 }
 
@@ -32,6 +32,11 @@
   100% {
     transform: translate(-50%, -50%) scale(1.05);
   }
+}
+
+@keyframes throb-mobile {
+  0% { transform: scale(1); }
+  100% { transform: scale(1.05); }
 }
 
 * {
@@ -85,4 +90,70 @@ canvas {
   max-height: 90vmin;
   max-width: 90vmin;
   animation: throb 5s infinite alternate;
+}
+
+@media (max-width: 600px) {
+  body {
+    display: grid;
+    grid-template-rows: 1fr auto 1fr;
+    row-gap: 2rem;
+    height: auto;
+    min-height: 100vh;
+    min-height: 100svh;
+  }
+
+  section {
+    display: contents;
+    font-size: clamp(2rem, 8vw, 3rem);
+  }
+
+  section .inhale {
+    grid-row: 1;
+    align-self: end;
+    justify-self: center;
+  }
+
+  canvas {
+    position: relative;
+    top: auto;
+    left: auto;
+    grid-row: 2;
+    justify-self: center;
+    transform: none;
+    width: min(78vw, 360px);
+    height: auto;
+    max-width: none;
+    max-height: none;
+    animation: throb-mobile 5s infinite alternate;
+  }
+
+  section .exhale {
+    grid-row: 3;
+    align-self: start;
+    justify-self: center;
+  }
+}
+
+@media (min-width: 601px) and (max-width: 900px) {
+  canvas {
+    z-index: 0;
+    width: min(72vw, 90vmin, 560px);
+    height: auto;
+    max-width: none;
+    max-height: none;
+  }
+
+  section {
+    position: relative;
+    z-index: 1;
+    font-size: clamp(2rem, 7vmin, 4rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  section .inhale,
+  section .exhale,
+  canvas {
+    animation: none;
+  }
 }
