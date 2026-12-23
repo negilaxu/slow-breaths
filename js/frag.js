@@ -3,7 +3,7 @@ const frag = `
   precision highp float;
   #endif
 
-  uniform float u_time;
+  uniform float u_motion_time;
   uniform sampler2D displacement;
 
   varying vec2 v_texcoord;
@@ -15,7 +15,7 @@ const frag = `
   void main() {
     vec2 uv = v_texcoord;
 
-    vec2 point = fract(uv * 0.1 + u_time * 0.05);
+    vec2 point = fract(uv * 0.1 + u_motion_time * 0.05);
 
     vec4 dispColor = texture2D(displacement, point);
 
