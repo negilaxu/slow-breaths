@@ -8,12 +8,47 @@
     <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg">
     <script src="https://kit.fontawesome.com/ce9aff37fa.js" crossorigin="anonymous"></script>
   </head>
-  <body data-pause-duration="1">
+  <body data-pause-duration="1" data-session-state="ready">
     <canvas width="700" height="700" aria-hidden="true"></canvas>
 
     <div class="pace-controls" role="group" aria-label="Breathing pace presets">
       <button class="pace-option" type="button" data-duration="5" aria-pressed="true">Calm</button>
       <button class="pace-option" type="button" data-duration="4" aria-pressed="false">Focus</button>
+    </div>
+
+    <div class="session-controls" role="group" aria-label="Breathing session controls">
+      <label class="session-duration">
+        <span>Duration</span>
+        <select class="session-duration-select" aria-label="Session duration">
+          <option value="1" selected>1 min</option>
+          <option value="3">3 min</option>
+          <option value="5">5 min</option>
+          <option value="10">10 min</option>
+        </select>
+      </label>
+      <div class="session-actions">
+        <span class="session-status" role="status" aria-live="polite">Ready</span>
+        <button class="session-stop" type="button" aria-label="Stop breathing session" hidden>
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor" />
+          </svg>
+        </button>
+        <output class="session-remaining" role="timer" aria-label="Session time remaining" hidden></output>
+        <button class="session-toggle" type="button">
+          <span class="session-toggle-label">Start</span>
+          <svg class="session-pause-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" hidden>
+            <rect x="6" y="5" width="4" height="14" rx="1" fill="currentColor" />
+            <rect x="14" y="5" width="4" height="14" rx="1" fill="currentColor" />
+          </svg>
+          <svg class="session-resume-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" hidden>
+            <path d="M8 5.5v13L19 12 8 5.5Z" fill="currentColor" />
+          </svg>
+        </button>
+        <div class="session-completion" role="status" aria-live="polite" hidden>
+          <span>Session complete. Take a moment to notice how you feel.</span>
+          <button class="session-restart" type="button">Restart</button>
+        </div>
+      </div>
     </div>
 
     <section>
@@ -36,9 +71,9 @@
   <path fill="currentColor" d="M272 112C272 85.5 293.5 64 320 64C346.5 64 368 85.5 368 112C368 138.5 346.5 160 320 160C293.5 160 272 138.5 272 112zM224 256C224 238.3 238.3 224 256 224L320 224C337.7 224 352 238.3 352 256L352 512L384 512C401.7 512 416 526.3 416 544C416 561.7 401.7 576 384 576L256 576C238.3 576 224 561.7 224 544C224 526.3 238.3 512 256 512L288 512L288 288L256 288C238.3 288 224 273.7 224 256z"/>
  </svg>
       </button>
-      <div class="breath-timer" role="timer" aria-label="Current breathing phase">
-        <span class="breath-phase">Inhale</span>
-        <span class="breath-count">5</span>
+      <div class="breath-timer" role="timer" aria-label="Waiting for session to start">
+        <span class="breath-phase">Ready</span>
+        <span class="breath-count">—</span>
       </div>
     </div>
 
