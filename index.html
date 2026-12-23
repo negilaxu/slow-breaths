@@ -6,19 +6,63 @@
     <title>Slow Breaths</title>
     <link rel="stylesheet" href="./style.css">
     <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg">
+    <script src="https://kit.fontawesome.com/ce9aff37fa.js" crossorigin="anonymous"></script>
   </head>
-  <body>
+  <body data-pause-duration="1">
     <canvas width="700" height="700" aria-hidden="true"></canvas>
+
+    <div class="pace-controls" role="group" aria-label="Breathing pace presets">
+      <button class="pace-option" type="button" data-duration="5" aria-pressed="true">Calm</button>
+      <button class="pace-option" type="button" data-duration="4" aria-pressed="false">Focus</button>
+    </div>
 
     <section>
       <div class="inhale">Inhale Deeply</div>
       <div class="exhale">Exhale Softly</div>
     </section>
 
+    <div class="pace-tools">
+      <button
+        class="pace-info-trigger"
+        type="button"
+        aria-label="About the breathing paces"
+        aria-haspopup="dialog"
+        aria-controls="pace-info"
+      >
+      <svg xmlns="http://www.w3.org/2000/svg"
+      width="16"
+      height="16"
+      viewBox="0 0 640 640">
+  <path fill="currentColor" d="M272 112C272 85.5 293.5 64 320 64C346.5 64 368 85.5 368 112C368 138.5 346.5 160 320 160C293.5 160 272 138.5 272 112zM224 256C224 238.3 238.3 224 256 224L320 224C337.7 224 352 238.3 352 256L352 512L384 512C401.7 512 416 526.3 416 544C416 561.7 401.7 576 384 576L256 576C238.3 576 224 561.7 224 544C224 526.3 238.3 512 256 512L288 512L288 288L256 288C238.3 288 224 273.7 224 256z"/>
+ </svg>
+      </button>
+      <div class="breath-timer" role="timer" aria-label="Current breathing phase">
+        <span class="breath-phase">Inhale</span>
+        <span class="breath-count">5</span>
+      </div>
+    </div>
+
     <h1 class="title">Slow Breaths</h1>
+
+    <dialog class="pace-info" id="pace-info" aria-labelledby="pace-info-title">
+      <h2 id="pace-info-title">About the breathing paces</h2>
+      <div class="pace-info-item">
+        <h3>Calm</h3>
+        <p>Use this for a slower, even pace.</p>
+      </div>
+      <div class="pace-info-item">
+        <h3>Focus</h3>
+        <p>Use this for a slightly quicker, even pace.</p>
+      </div>
+      <p class="pace-info-note"></p>
+      <form method="dialog">
+        <button class="pace-info-close" type="submit">Close</button>
+      </form>
+    </dialog>
 
     <script src="./js/glslcanvas.min.js"></script>
     <script src="./js/frag.js"></script>
     <script src="./js/canvas.js"></script>
+    <script src="./js/presets.js"></script>
   </body>
 </html>
