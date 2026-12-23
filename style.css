@@ -92,6 +92,38 @@ canvas {
   animation: throb 5s infinite alternate;
 }
 
+.title {
+  position: fixed;
+  right: clamp(1.25rem, 3vw, 3rem);
+  bottom: clamp(1.25rem, 3vw, 3rem);
+  z-index: 2;
+  margin: 0;
+  font-size: clamp(1rem, 1.8vw, 1.75rem);
+  font-variation-settings: "wght" 70, "wdth" 120;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-align: right;
+  text-shadow: 0 0.08em 0.3em rgb(0 0 0 / 35%);
+  transition: color 400ms ease, text-shadow 400ms ease;
+}
+
+.title:hover {
+  color: transparent;
+  background: linear-gradient(
+    115deg,
+    rgb(251 41 212),
+    rgb(250 255 0) 28%,
+    rgb(231 244 255) 58%,
+    rgb(0 255 224)
+  );
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: none;
+}
+
 @media (max-width: 600px) {
   body {
     display: grid;
@@ -131,6 +163,12 @@ canvas {
     grid-row: 3;
     align-self: start;
     justify-self: center;
+  }
+
+  .project-title {
+    position: absolute;
+    right: 1.25rem;
+    bottom: 1.25rem;
   }
 }
 
